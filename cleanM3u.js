@@ -2,10 +2,10 @@
 export default function() {
 	const items = [
 		'ryplay', //如意云
-		/^lz-?cdn/,'cdnlz',/^lz\d*uu/,  //量子云
 		'ffzy', //非凡云
 		'bfikuncdn', //艾昆云
 		'modujx', //魔都云
+		'cdnlz','lz', //量子云
 		/^high\d*-p/,'hdzyk',/^y[yz]zy/,'vipyz-' //神马云 high\d*-playback play-cdn
 	];
 	const hasFileExt = (url, ex) => {
@@ -50,26 +50,6 @@ export default function() {
 			console.log('合金HTML5扩展： Remove ad\'s lines of m3u8!');
 			return text.replace(/\s+(#EXT-X-DISCONTINUITY).+?\1/gs,'');
 		}
-		if (4 == iItem) {
-			isAd = t => t <= 22;
-			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
-			// #EXTINF:2.233333, 2cf507fe7d7bbeeb898f89cb9b9f47e6.ts 一切片二行~长54，5－8个切片：
-			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{54})\1.{270,}?\1/gs, '$2')
-				.replace(/(#EXT-X-DISCONTINUITY\n)(.{270,}?)\1/gs, replacer)
-				// .replace(/\s+#EXT-X-DISCONTINUITY/g,'');
-		}
-		if (5 == iItem) {
-			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
-			text = text.slice(0,n) +'#EXT-X-ENDLIST';
-			console.log('合金HTML5扩展：已删除艾昆云的m3u8广告!');
-			return text.replace(/(#EXT-X-DISCONTINUITY\n).{255,}?\1/gs, '')
-		}
-		if (6 == iItem) {
-			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
-			text = text.slice(0,n) +'#EXT-X-ENDLIST';
-			console.log('合金HTML5扩展：已删除魔都云的m3u8广告!');
-			return text.replace(/\s+(#EXT-X-DISCONTINUITY).{360,}?\1/gs, '')
-		}
 		if (0 == iItem) {
 			iDouhao = 216 - (54-16);
 			isAd = (t, a, g3) => {
@@ -111,7 +91,24 @@ export default function() {
 			console.log('合金HTML5扩展：已删除木耳云的m3u8广告!');
 			return text.replace(re2Line,'').replace(re,'') */
 		}
-		if (iItem > 6) {
+		if (1 == iItem) {
+			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
+			// #EXTINF:2.233333, 2cf507fe7d7bbeeb898f89cb9b9f47e6.ts 一切片二行~长54，5－8个切片：
+			return text.replace(/(#EXT-X-DISCONTINUITY\n).{267}\1.{178}\1/gs, '')
+		}
+		if (2 == iItem) {
+			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
+			text = text.slice(0,n) +'#EXT-X-ENDLIST';
+			console.log('合金HTML5扩展：已删除艾昆云的m3u8广告!');
+			return text.replace(/(#EXT-X-DISCONTINUITY\n).{255,}?\1/gs, '')
+		}
+		if (3 == iItem) {
+			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
+			text = text.slice(0,n) +'#EXT-X-ENDLIST';
+			console.log('合金HTML5扩展：已删除魔都云的m3u8广告!');
+			return text.replace(/\s+(#EXT-X-DISCONTINUITY).{360,}?\1/gs, '')
+		}
+		if (iItem > 5) {
 			isAd = t => t <= 20;
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
 			text = text.slice(0,n) +'#EXT-X-ENDLIST';
