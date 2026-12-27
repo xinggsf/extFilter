@@ -118,11 +118,12 @@ export default function() {
 		}
 
 		console.log(`合金HTML5扩展：已删除量子云的m3u8广告!`);
+		return text.replace(/(#EXT-X-DISCONTINUITY\n).{399,}?\1.{23}/gs, '')
+/* #EXT-X-KEY:METHOD=NONE
 		// return text.replace(/(#EXT-X-DISCONTINUITY\n).{34}ts.{148,}?\1/gs, '');
 		//37*4=148,37*7+1=260 #EXT-X-DISCONTINUITY #EXTINF:6.667, 33ebec35ff70821164.ts
 		return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{185,}?)\1/gs,
 			(rawStr, g1, g2) => g2.length % 37 ? rawStr.slice(21) : '');
-/*
 		const lines = text.split(/\s+#EXT-X-DISCONTINUITY\s+|\s+/);
 		let i = lines.length-2;
 		// for (;!/^0\d+$/.test(lines[i].slice(-9,-3));i-=2) {
