@@ -95,7 +95,7 @@ export default function() {
 			isAd = t => t < 20;
 			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
 			// #EXTINF:2.966667, 91776697f72e878f555adefea6063928.ts 一切片二行~长54，5－8个切片：
-			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{270,}?)\1/gs, '')
+			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{270,}?)\1/gs, replacer)
 		}
 		if (2 == iItem) {
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
