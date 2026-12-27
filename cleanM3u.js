@@ -92,9 +92,10 @@ export default function() {
 			return text.replace(re2Line,'').replace(re,'') */
 		}
 		if (1 == iItem) {
+			isAd = t => t < 20;
 			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
-			// #EXTINF:2.233333, 2cf507fe7d7bbeeb898f89cb9b9f47e6.ts 一切片二行~长54，5－8个切片：
-			return text.replace(/(#EXT-X-DISCONTINUITY\n).{267}\1.{178}\1/gs, '')
+			// #EXTINF:2.966667, 91776697f72e878f555adefea6063928.ts 一切片二行~长54，5－8个切片：
+			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{270,}?)\1/gs, '')
 		}
 		if (2 == iItem) {
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
