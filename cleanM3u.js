@@ -19,13 +19,9 @@ export default function() {
 	let iItem = -1; // 匹配项
 	const matchM3u = url => {
 		if (!hasFileExt(url, '.m3u8')) return !1;
-		const m = url.match(/^https?:\/\/([\w\-]+)\.([\w\-]+)(\.?)/);
-		if (m[1].startsWith('yzzy')) iItem = 9;//神马云
-		else {
-			const u = m[3] ? m[2] : m[1];
-			iItem = items.findIndex(k => k instanceof RegExp ? k.test(u) : u.startsWith(k));
-		}
-		return true;
+		let u = url.match(/\/\/([\.\w\-]+)/)[1].split('.');
+		u = u.length == 2 ? u[0] : u[1];
+		iItem = items.findIndex(k => k instanceof RegExp ? k.test(u) : u.startsWith(k));
 	};
 	const pruner = (text) => {
 		let iDouhao = 0, isAd = (t, a, g3) => t <= 19;
@@ -94,8 +90,8 @@ export default function() {
 		if (1 == iItem) {
 			isAd = t => t < 20;
 			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
-			// #EXTINF:2.966667, 91776697f72e878f555adefea6063928.ts 一切片二行~长54，5－8个切片：
-			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{270,}?)\1/gs, replacer)
+			// #EXTINF:2.966667, 91776697f72e878f555adefea6063928.ts 一切片二行~长54，4到6个切片：
+			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{216,}?)\1/gs, replacer)
 		}
 		if (2 == iItem) {
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
@@ -107,7 +103,7 @@ export default function() {
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
 			text = text.slice(0,n) +'#EXT-X-ENDLIST';
 			console.log('合金HTML5扩展：已删除魔都云的m3u8广告!');
-			return text.replace(/\s+(#EXT-X-DISCONTINUITY).{360,}?\1/gs, '')
+			return text.replace(/\s+(#EXT-X-DISCONTINUITY).{500,}?\1/gs, '')
 		}
 		if (iItem > 5) {
 			isAd = t => t <= 20;
@@ -119,7 +115,7 @@ export default function() {
 		}
 
 		console.log(`合金HTML5扩展：已删除量子云的m3u8广告!`);
-		return text.replace(/(#EXT-X-DISCONTINUITY\n).{444,}?\1/gs, '')
+		return text.replace(/# ppvod-ad.+?(#EXT-X-DISCONTINUITY\n).{444,}?\1/gs, '')
 /* #EXT-X-KEY:METHOD=NONE
 		// return text.replace(/(#EXT-X-DISCONTINUITY\n).{34}ts.{148,}?\1/gs, '');
 		//37*4=148,37*7+1=260 #EXT-X-DISCONTINUITY #EXTINF:6.667, 33ebec35ff70821164.ts
