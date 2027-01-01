@@ -88,10 +88,9 @@ export default function() {
 			return text.replace(re2Line,'').replace(re,'') */
 		}
 		if (1 == iItem) {
-			isAd = t => t < 20;
 			console.log('合金HTML5扩展：已删除非凡云的m3u8广告!');
 			// #EXTINF:2.966667, 91776697f72e878f555adefea6063928.ts 一切片二行~长54，4到6个切片：
-			return text.replace(/(#EXT-X-DISCONTINUITY\n)(.{216,}?)\1/gs, replacer)
+			return text.replace(/(#EXT-X-DISCONTINUITY\n).{216,324}?\1/gs, '')
 		}
 		if (2 == iItem) {
 			const n = text.lastIndexOf('#EXT-X-DISCONTINUITY');
@@ -115,7 +114,7 @@ export default function() {
 		}
 
 		console.log(`合金HTML5扩展：已删除量子云的m3u8广告!`);
-		return text.replace(/# ppvod-ad.+?(#EXT-X-DISCONTINUITY\n).{444,}?\1/gs, '')
+		return text.replace(/# ppvod-ad.{466,}?#EXT-X-DISCONTINUITY\s+/gs, '')
 /* #EXT-X-KEY:METHOD=NONE
 		// return text.replace(/(#EXT-X-DISCONTINUITY\n).{34}ts.{148,}?\1/gs, '');
 		//37*4=148,37*7+1=260 #EXT-X-DISCONTINUITY #EXTINF:6.667, 33ebec35ff70821164.ts
